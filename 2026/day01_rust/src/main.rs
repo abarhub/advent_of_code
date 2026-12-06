@@ -2,7 +2,11 @@ use std::fs::read_to_string;
 use std::collections::HashMap;
 
 fn main() {
-    let filename="test1.txt";
+    //let filename="test1.txt";
+    let filename="input.txt";
+
+    //let max=true;
+    let max=false;
 
     let mut nb_elements = HashMap::new();
 
@@ -31,7 +35,8 @@ fn main() {
         let mut max_key="".to_string();
 
         for (key, value) in &nb_elements2 {
-            if !v_key.contains(key) && *value>max_value {
+            if !v_key.contains(key) && ((max && *value>max_value) || 
+                    (!max && (max_value==0 ||*value<max_value))) {
                 max_key=key.to_string();
                 max_value=*value;
             }
